@@ -1,0 +1,9 @@
+{
+  "name": "V13 Alpha",
+  "short_name": "V13",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "icons": []
+}

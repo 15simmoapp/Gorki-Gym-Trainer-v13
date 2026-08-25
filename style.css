@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+nav { display: flex; background: #4CAF50; }
+nav button { flex: 1; padding: 15px; background: none; border: none; color: white; font-size: 16px; }
+nav button:hover { background: #45a049; }
+.section { display: none; padding: 20px; }
+.section.active { display: block; }
+.card { background: #fff; border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px; }

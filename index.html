@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V13 Alpha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <nav id="nav">
+        <button data-section="home">Home</button>
+        <button data-section="sessions">Sessions</button>
+        <button data-section="progress">Progress</button>
+        <button data-section="quests">Quests</button>
+        <button data-section="more">More</button>
+    </nav>
+    <main>
+        <section id="home" class="section active">
+            <h1>Home</h1>
+            <div id="dashboard">
+                <!-- Sample dashboard cards -->
+                <div class="card">Next Session: None</div>
+                <div class="card">Week Summary</div>
+            </div>
+        </section>
+        <section id="sessions" class="section">
+            <h1>Sessions</h1>
+            <div id="sessions-content"></div>
+        </section>
+        <section id="progress" class="section">
+            <h1>Progress</h1>
+            <div id="progress-content"></div>
+        </section>
+        <section id="quests" class="section">
+            <h1>Quests</h1>
+            <div id="quests-content"></div>
+        </section>
+        <section id="more" class="section">
+            <h1>More</h1>
+            <div id="more-content"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
