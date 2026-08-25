@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gorki Gym Trainer V13 Alpha Sprint 2</title>
+    <title>Gorki Gym Trainer V13 Alpha Sprint 3</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
@@ -23,6 +23,8 @@
                 <div class="card">Next Session: None</div>
                 <div class="card">Week Summary</div>
                 <div class="card" id="active-programmes-card">Active Programmes: <ul id="active-programmes"></ul></div>
+                <div class="card" id="latest-note-card">Latest Note: <span id="latest-note"></span></div>
+                <div class="card" id="history-card">Exercise History: <ul id="history-summary"></ul></div>
             </div>
         </section>
         <section id="sessions" class="section">
@@ -49,6 +51,24 @@
                     <h2>Session Reflection</h2>
                     <textarea id="notes-text" placeholder="Workout notes"></textarea><br>
                     <button id="save-reflection">Save Notes</button>
+                </div>
+                <div id="exercise-library" class="card">
+                    <h2>Exercise Library</h2>
+                    <form id="exercise-form">
+                        <input id="exercise-name" placeholder="Exercise Name" required><br>
+                        <button id="add-exercise" type="submit">Add Exercise</button>
+                    </form>
+                    <ul id="exercise-list"></ul>
+                    <button id="remove-exercise" disabled>Remove Exercise</button>
+                    <button id="swap-exercise" disabled>Swap Exercise</button>
+                    <h3>Exercise History</h3>
+                    <ul id="history-list"></ul>
+                    <button id="clear-history">Clear History</button>
+                    <h3>Recommendations</h3>
+                    <div id="suggested-start">Suggested Start: <span id="suggested-start-val"></span></div>
+                    <div id="next-set">Next Set Recommendation: <span id="next-set-val"></span></div>
+                    <div id="extra-set">Extra Set Recommendation: (Coming Soon)</div>
+                    <div id="confidence-indicator">Confidence: <span id="confidence-val">?</span></div>
                 </div>
             </div>
         </section>

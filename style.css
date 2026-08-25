@@ -1,9 +1,11 @@
 body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
 nav { display: flex; background: #4CAF50; }
-nav button { flex: 1; padding: 15px; background: none; border: none; color: white; font-size: 16px; }
+nav button { flex: 1; padding: 15px; background: none; border: none; color: white; font-size: 16px; cursor: pointer; }
 nav button:hover { background: #45a049; }
 .section { display: none; padding: 20px; }
 .section.active { display: block; }
 .card { background: #fff; border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px; }
 input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; }
+textarea { height: 80px; }
+ul { list-style-type: disc; margin-left: 20px; }
 @media (max-width: 600px) { nav button { font-size: 14px; padding: 12px; } }
