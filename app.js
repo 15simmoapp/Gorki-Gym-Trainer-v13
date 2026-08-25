@@ -11,19 +11,47 @@ navButtons.forEach(btn => {
 
 // Local storage scaffolding
 const Storage = {
-    programmes: JSON.parse(localStorage.getItem('programmes') || '[]'),
-    sessions: JSON.parse(localStorage.getItem('sessions') || '[]'),
-    reflections: JSON.parse(localStorage.getItem('reflections') || '{}'),
-    exercises: JSON.parse(localStorage.getItem('exercises') || '[]'),
-    history: JSON.parse(localStorage.getItem('history') || '[]'),
+    programmes: [],
+    sessions: [],
+    activeSession: null,
+    reflections: {},
+    exercises: [],
+    history: [],
     save: function() {
         localStorage.setItem('programmes', JSON.stringify(this.programmes));
         localStorage.setItem('sessions', JSON.stringify(this.sessions));
+        localStorage.setItem('activeSession', JSON.stringify(this.activeSession));
         localStorage.setItem('reflections', JSON.stringify(this.reflections));
         localStorage.setItem('exercises', JSON.stringify(this.exercises));
         localStorage.setItem('history', JSON.stringify(this.history));
     }
 };
+
+// Load storage
+(function() {
+    try {
+        const p = JSON.parse(localStorage.getItem('programmes') || '[]');
+        const s = JSON.parse(localStorage.getItem('sessions') || '[]');
+        const a = JSON.parse(localStorage.getItem('activeSession') || 'null');
+        const r = JSON.parse(localStorage.getItem('reflections') || '{}');
+        const e = JSON.parse(localStorage.getItem('exercises') || '[]');
+        const h = JSON.parse(localStorage.getItem('history') || '[]');
+        Storage.programmes = p;
+        Storage.sessions = s;
+        Storage.activeSession = a;
+        Storage.reflections = r;
+        Storage.exercises = e;
+        Storage.history = h;
+        // Remove seed data if exists
+        Storage.programmes = Storage.programmes.filter(p => p.name !== 'Autumn Lean Bulk');
+        if (Storage.activeSession && Storage.activeSession.programmeName === 'Autumn Lean Bulk') {
+            Storage.activeSession = null;
+        }
+        Storage.history = Storage.history.filter(h => false); // clear history entries
+    } catch(e) {
+        console.error('Error loading storage', e);
+    }
+})();
 
 // Classes
 class Programme {
@@ -33,6 +61,15 @@ class Programme {
         this.goal = goal;
         this.start = start;
         this.end = end;
+    }
+}
+class Session {
+    constructor(id, programmeId, programmeName, name) {
+        this.id = id;
+        this.programmeId = programmeId;
+        this.programmeName = programmeName;
+        this.name = name;
+        this.status = 'Planned';
     }
 }
 class Exercise {
@@ -52,14 +89,32 @@ function displayActiveProgrammes() {
         listEl.appendChild(li);
     });
 }
-
+function displaySessionProgrammeOptions() {
+    const progSelect = document.getElementById('session-programme-select');
+    progSelect.innerHTML = '<option value="" disabled selected>Select Programme</option>';
+    Storage.programmes.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        progSelect.appendChild(opt);
+    });
+}
+function displaySessionOptions() {
+    const sel = document.getElementById('session-select');
+    sel.innerHTML = '<option value="" disabled selected>Select Session</option>';
+    Storage.sessions.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.name + ' (' + s.programmeName + ')';
+        sel.appendChild(opt);
+    });
+}
 function displayLatestNote() {
     const noteEl = document.getElementById('latest-note');
     if (Storage.reflections.latest) {
         noteEl.textContent = Storage.reflections.latest;
     }
 }
-
 function displayHistorySummary() {
     const summaryEl = document.getElementById('history-summary');
     summaryEl.innerHTML = '';
@@ -69,7 +124,6 @@ function displayHistorySummary() {
         summaryEl.appendChild(li);
     });
 }
-
 function displayHistory() {
     const listEl = document.getElementById('history-list');
     listEl.innerHTML = '';
@@ -79,16 +133,18 @@ function displayHistory() {
         listEl.appendChild(li);
     });
 }
-
 function suggestRecommendations() {
     if (Storage.history.length > 0) {
         const last = Storage.history[Storage.history.length - 1];
         document.getElementById('suggested-start-val').textContent = last.reps + ' reps';
         document.getElementById('next-set-val').textContent = (last.reps + 1) + ' reps';
         document.getElementById('confidence-val').textContent = last.rpe < 8 ? 'High' : 'Medium';
+    } else {
+        document.getElementById('suggested-start-val').textContent = '';
+        document.getElementById('next-set-val').textContent = '';
+        document.getElementById('confidence-val').textContent = '';
     }
 }
-
 function displayExercises() {
     const listEl = document.getElementById('exercise-list');
     listEl.innerHTML = '';
@@ -107,9 +163,16 @@ document.addEventListener('DOMContentLoaded', () => {
     displayHistory();
     displayExercises();
     suggestRecommendations();
-    // Load saved note into textarea
+    displaySessionProgrammeOptions();
+    displaySessionOptions();
+
+    // Load saved note
     if (Storage.reflections.latest) {
         document.getElementById('notes-text').value = Storage.reflections.latest;
+    }
+    // Load active session if exists
+    if (Storage.activeSession) {
+        document.getElementById('session-select').value = Storage.activeSession.id;
     }
 });
 
@@ -127,7 +190,41 @@ if (progForm) {
         Storage.programmes.push(programme);
         Storage.save();
         displayActiveProgrammes();
+        displaySessionProgrammeOptions();
         progForm.reset();
+    });
+}
+
+// Handle session creation
+const sessionForm = document.getElementById('session-form');
+if (sessionForm) {
+    sessionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const progId = document.getElementById('session-programme-select').value;
+        if (!progId) return alert('Please select a programme');
+        const programme = Storage.programmes.find(p => p.id == progId);
+        const name = document.getElementById('session-name').value;
+        const id = Date.now();
+        const session = new Session(id, progId, programme ? programme.name : '', name);
+        Storage.sessions.push(session);
+        Storage.activeSession = session;
+        Storage.save();
+        displaySessionOptions();
+        document.getElementById('session-select').value = session.id;
+        sessionForm.reset();
+    });
+}
+
+// Handle active session selection
+const sessionSel = document.getElementById('session-select');
+if (sessionSel) {
+    sessionSel.addEventListener('change', () => {
+        const sid = sessionSel.value;
+        const session = Storage.sessions.find(s => s.id == sid);
+        if (session) {
+            Storage.activeSession = session;
+            Storage.save();
+        }
     });
 }
 
@@ -138,7 +235,7 @@ if (saveRefl) {
         const notes = document.getElementById('notes-text').value;
         Storage.reflections['latest'] = notes;
         Storage.save();
-        document.getElementById('latest-note').textContent = notes;
+        displayLatestNote();
         alert('Reflection saved');
     });
 }
@@ -152,14 +249,20 @@ if (exForm) {
         const id = Date.now();
         const exercise = new Exercise(id, name);
         Storage.exercises.push(exercise);
-        // Add to history sample with dummy reps, load, rpe
-        const histEntry = { id: Date.now(), name: name, date: new Date().toLocaleDateString(), reps: 10, load: 50, rpe: 8 };
-        Storage.history.push(histEntry);
         Storage.save();
         displayExercises();
-        displayHistory();
-        displayHistorySummary();
-        suggestRecommendations();
+        // Only log history if session is active
+        if (Storage.activeSession) {
+            const histEntry = { id: Date.now(), name: name, date: new Date().toLocaleDateString(), reps: 10, load: 50, rpe: 8, sessionId: Storage.activeSession.id };
+            Storage.history.push(histEntry);
+            Storage.save();
+            displayHistory();
+            displayHistorySummary();
+            suggestRecommendations();
+        } else {
+            alert('Please select an active session to log history.
+Exercise added to library only.');
+        }
         exForm.reset();
     });
 }
@@ -175,3 +278,5 @@ if (clearHistBtn) {
         suggestRecommendations();
     });
 }
+
+// Handle active session-based display updates
