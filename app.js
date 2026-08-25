@@ -82,6 +82,7 @@ class Exercise {
 // Display functions
 function displayActiveProgrammes() {
     const listEl = document.getElementById('active-programmes');
+    if (!listEl) return;
     listEl.innerHTML = '';
     Storage.programmes.forEach(p => {
         const li = document.createElement('li');
@@ -91,6 +92,7 @@ function displayActiveProgrammes() {
 }
 function displaySessionProgrammeOptions() {
     const progSelect = document.getElementById('session-programme-select');
+    if (!progSelect) return;
     progSelect.innerHTML = '<option value="" disabled selected>Select Programme</option>';
     Storage.programmes.forEach(p => {
         const opt = document.createElement('option');
@@ -101,6 +103,7 @@ function displaySessionProgrammeOptions() {
 }
 function displaySessionOptions() {
     const sel = document.getElementById('session-select');
+    if (!sel) return;
     sel.innerHTML = '<option value="" disabled selected>Select Session</option>';
     Storage.sessions.forEach(s => {
         const opt = document.createElement('option');
@@ -111,12 +114,13 @@ function displaySessionOptions() {
 }
 function displayLatestNote() {
     const noteEl = document.getElementById('latest-note');
-    if (Storage.reflections.latest) {
+    if (noteEl && Storage.reflections.latest) {
         noteEl.textContent = Storage.reflections.latest;
     }
 }
 function displayHistorySummary() {
     const summaryEl = document.getElementById('history-summary');
+    if (!summaryEl) return;
     summaryEl.innerHTML = '';
     Storage.history.forEach(item => {
         const li = document.createElement('li');
@@ -126,6 +130,7 @@ function displayHistorySummary() {
 }
 function displayHistory() {
     const listEl = document.getElementById('history-list');
+    if (!listEl) return;
     listEl.innerHTML = '';
     Storage.history.forEach(item => {
         const li = document.createElement('li');
@@ -147,6 +152,7 @@ function suggestRecommendations() {
 }
 function displayExercises() {
     const listEl = document.getElementById('exercise-list');
+    if (!listEl) return;
     listEl.innerHTML = '';
     Storage.exercises.forEach(ex => {
         const li = document.createElement('li');
@@ -168,11 +174,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load saved note
     if (Storage.reflections.latest) {
-        document.getElementById('notes-text').value = Storage.reflections.latest;
+        const notesText = document.getElementById('notes-text');
+        if (notesText) notesText.value = Storage.reflections.latest;
     }
     // Load active session if exists
     if (Storage.activeSession) {
-        document.getElementById('session-select').value = Storage.activeSession.id;
+        const sessionSelect = document.getElementById('session-select');
+        if (sessionSelect) sessionSelect.value = Storage.activeSession.id;
     }
 });
 
@@ -210,7 +218,8 @@ if (sessionForm) {
         Storage.activeSession = session;
         Storage.save();
         displaySessionOptions();
-        document.getElementById('session-select').value = session.id;
+        const sessionSelectEl = document.getElementById('session-select');
+        if (sessionSelectEl) sessionSelectEl.value = session.id;
         sessionForm.reset();
     });
 }
@@ -232,11 +241,14 @@ if (sessionSel) {
 const saveRefl = document.getElementById('save-reflection');
 if (saveRefl) {
     saveRefl.addEventListener('click', () => {
-        const notes = document.getElementById('notes-text').value;
-        Storage.reflections['latest'] = notes;
-        Storage.save();
-        displayLatestNote();
-        alert('Reflection saved');
+        const notesEl = document.getElementById('notes-text');
+        if (notesEl) {
+            const notes = notesEl.value;
+            Storage.reflections['latest'] = notes;
+            Storage.save();
+            displayLatestNote();
+            alert('Reflection saved');
+        }
     });
 }
 
@@ -279,4 +291,4 @@ if (clearHistBtn) {
     });
 }
 
-// Handle active session-based display updates
+// End of corrected app.js
