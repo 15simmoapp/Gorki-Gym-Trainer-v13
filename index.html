@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V13 Alpha</title>
+    <title>Gorki Gym Trainer V13 Alpha Sprint 2</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
@@ -22,11 +22,35 @@
                 <!-- Sample dashboard cards -->
                 <div class="card">Next Session: None</div>
                 <div class="card">Week Summary</div>
+                <div class="card" id="active-programmes-card">Active Programmes: <ul id="active-programmes"></ul></div>
             </div>
         </section>
         <section id="sessions" class="section">
             <h1>Sessions</h1>
-            <div id="sessions-content"></div>
+            <div id="session-content">
+                <div id="programme-builder">
+                    <h2>Programme Builder</h2>
+                    <form id="programme-form">
+                        <input id="programme-name" placeholder="Programme Name" required><br>
+                        <select id="programme-goal">
+                            <option value="Growth">Growth</option>
+                            <option value="Sustainability">Sustainability</option>
+                            <option value="Athleticism">Athleticism</option>
+                        </select><br>
+                        <input type="date" id="programme-start"><br>
+                        <input type="date" id="programme-end"><br>
+                        <button id="add-programme" type="submit">Create Programme</button>
+                    </form>
+                </div>
+                <div id="session-list" class="card">
+                    Session list placeholder
+                </div>
+                <div id="reflection-notes" class="card">
+                    <h2>Session Reflection</h2>
+                    <textarea id="notes-text" placeholder="Workout notes"></textarea><br>
+                    <button id="save-reflection">Save Notes</button>
+                </div>
+            </div>
         </section>
         <section id="progress" class="section">
             <h1>Progress</h1>

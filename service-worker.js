@@ -1,7 +1,7 @@
 // Basic service worker
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open('v13-alpha-cache').then(cache => {
+    caches.open('gorki-v13-alpha-cache').then(cache => {
       return cache.addAll([
         '/',
         '/index.html',
