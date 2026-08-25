@@ -272,8 +272,7 @@ if (exForm) {
             displayHistorySummary();
             suggestRecommendations();
         } else {
-            alert('Please select an active session to log history.
-Exercise added to library only.');
+            alert('Please select an active session to log history. Exercise added to library only.');
         }
         exForm.reset();
     });
